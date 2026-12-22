@@ -65,7 +65,7 @@ export async function world() {
     if (n.attrs.xmlns === "encrypt") { const users = []; for (const user of child(n, "key").content) users.push(N("user", { jid: user.attrs.jid }, w.peer(user.attrs.jid) ? await w.peer(user.attrs.jid).bundle() : [N("error", { code: "404" })])); w.bundles = (w.bundles ?? 0) + users.length; return result([N("list", {}, users)]); }
     if (n.attrs.xmlns === "usync") {
       w.usyncs = (w.usyncs ?? 0) + 1;
-      const known = { [ana]: [anaLid, [0, 3]], [anaLid]: [anaLid, [0, 3]], "555@lid": ["555@lid", [0, 12]] };
+      const known = { [ana]: [anaLid, [0, 3]], [anaLid]: [anaLid, [0, 3]], "555@lid": ["555@lid", [0, 12]], "34600000001@s.whatsapp.net": ["555@lid", [0, 12]] };
       return result([N("usync", { sid: child(n, "usync").attrs.sid }, [N("result"), N("list", {}, child(n, "usync", "list").content.map(user => { const k = known[user.attrs.jid];
         return N("user", { jid: user.attrs.jid }, k ? [N("devices", {}, [N("device-list", {}, k[1].map(id => N("device", { id: String(id), "key-index": "1" })))]), N("lid", { val: k[0] })] : [N("devices", {}, [N("device-list", {}, [])])]); }))])]);
     }
